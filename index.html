@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas, Amber Shongwe</title>
+  <meta name="description" content="A 3D Christmas gift wrapped in evening light for my #1 best friend, Amber Shongwe." />
+  <meta name="theme-color" content="#220b3f" />
+  <!-- Open Graph / Text & WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Merry Christmas, Amber Shongwe" />
+  <meta property="og:description" content="Tap to unwrap a 3D Christmas surprise made for my #1 best friend." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Merry Christmas, Amber Shongwe" />
+  <meta name="twitter:description" content="Tap to unwrap a 3D Christmas surprise made for my #1 best friend." />
+
+  <!-- Google Fonts for regal serif display & clean body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Three.js Import Map (jsDelivr CDN) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen 3D Canvas Container -->
+  <div id="scene-container" aria-label="3D Christmas Gift Scene for Amber Shongwe"></div>
+
+  <!-- Soft radial vignette for atmospheric polish -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <div class="brand-badge">
+      <span class="sparkle-dot" aria-hidden="true"></span>
+      <span>For Amber Shongwe</span>
+    </div>
+
+    <div class="top-actions">
+      <button
+        id="audio-toggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Toggle music"
+        title="Toggle gentle harp music"
+        aria-pressed="false"
+      >
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <svg class="icon-playing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Initial Welcome / Unwrap Prompt -->
+  <section id="intro-overlay" class="intro-overlay" aria-live="polite">
+    <p class="eyebrow">A Gift Wrapped in Evening Light</p>
+    <h1 class="intro-title">For My #1 Best Friend</h1>
+    <button id="unwrap-btn" class="primary-cta" type="button">
+      <span class="cta-glow" aria-hidden="true"></span>
+      <span class="cta-text">Tap to Unwrap Your Gift</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.8h6.1l-4.95 3.6 1.9 5.8L12 14.6l-4.95 3.6 1.9-5.8L4 8.8h6.1L12 3z"></path>
+      </svg>
+    </button>
+    <p class="hint-text">Or click directly on the purple gift box &bull; Drag to orbit</p>
+  </section>
+
+  <!-- Revealed Subtitle & Controls Bar -->
+  <footer id="celebration-hud" class="celebration-hud" aria-hidden="true">
+    <div class="verse-banner">
+      <span class="verse-quote">&ldquo;And the light shineth in darkness.&rdquo;</span>
+      <span class="verse-ref">&mdash; John 1:5 (KJV)</span>
+    </div>
+
+    <div class="controls-pill">
+      <button id="cards-btn" class="hud-btn hud-btn-primary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+        <span>Open</span>
+      </button>
+
+      <button id="sparkle-btn" class="hud-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M7.7 16.3l-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"></path>
+        </svg>
+        <span>Celebrate</span>
+      </button>
+
+      <button id="replay-btn" class="hud-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>Replay</span>
+      </button>
+    </div>
+    <p class="orbit-hint">Click any floating card &bull; Drag to explore in 3D</p>
+  </footer>
+
+  <!-- Blessing Card Reading Modal -->
+  <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span id="modal-icon" class="ornament-symbol">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p id="modal-category" class="modal-category">Christmas Card</p>
+      <h2 id="modal-title" class="modal-title">Title</h2>
+
+      <blockquote id="modal-scripture" class="modal-scripture" hidden>
+        <p id="modal-verse-text"></p>
+        <cite id="modal-verse-ref"></cite>
+      </blockquote>
+
+      <div id="modal-body" class="modal-body"></div>
+
+      <div class="modal-footer">
+        <button id="modal-prev" class="nav-btn" type="button" aria-label="Previous card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Prev</span>
+        </button>
+
+        <div id="modal-dots" class="modal-dots" aria-hidden="true"></div>
+
+        <button id="modal-next" class="nav-btn" type="button" aria-label="Next card">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-ring"></div>
+    <p>Preparing Amber&rsquo;s surprise&hellip;</p>
+  </div>
+
+  <!-- Offline / Error Fallback -->
+  <div id="fallback-notice" class="fallback-notice" hidden>
+    <div class="fallback-box">
+      <h2>Merry Christmas, Amber Shongwe!</h2>
+      <p>The 3D scene needs an internet connection to load Three.js. Please reconnect and refresh to unwrap your 3D gift and doves.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
